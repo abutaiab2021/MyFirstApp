@@ -13,15 +13,19 @@ export default function HomeScreen() {
         I am 32 Years Old.
       </Text>
       <Text style={styles.personal}>
-        I am sofware Engineer.
+        I am a sofware Engineer.
       </Text>
-      <Text style={styles.subtitle}>I learn React native.!</Text>
+      <Text style={styles.subtitle}>I am learning React native.!</Text>
       <Text style={styles.description}>I am learning to build Andriod and IOS Apps</Text>
       <Pressable
-        onPress={() => { Alert.alert("Hello, My Dear Sweet Heart. I love you so Much....?") }}
+        onPress={() => {
+          Alert.alert("Congratulations",
+            "I have successfully completed React Native Day 1."
+          )
+        }}
         style={{
           backgroundColor: 'blue',
-          padding: 25,
+          padding: 20,
           borderRadius: 10,
           marginTop: 20
         }}
