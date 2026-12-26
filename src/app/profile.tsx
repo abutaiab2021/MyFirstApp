@@ -1,64 +1,93 @@
-import { Alert, Image, Pressable, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+    StyleSheet,
+    Text,
+    View
+} from "react-native";
 
+// Reusable Component
+type ProfileInfoProps = {
+    label: string;
+    value: string;
+};
 
-export default function ProfileInfo() {
-
+function ProfileInfo({ label, value }: ProfileInfoProps) {
     return (
-        <View style={styles.card}>
-            <Image source={require("../../assets/profile.png")}
-                style={{
-                    width: 120,
-                    height: 120,
-                    borderRadius: 60,
-                    flex: 1,
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                }}>
-
-            </Image>
-            <Text style={styles.name}>Md. Abu Taiab</Text>
-
-            <Text>
-                Software Engineer
-            </Text>
-
-            <Pressable
-                onPress={() => Alert.alert("Press")}
-                style={{
-                    backgroundColor: "blue",
-                    padding: 15,
-                    borderRadius: 10,
-                    marginBottom: 10
-                }}>
-                <Text style={{ color: 'white', textAlign: 'center' }}>Press Me</Text>
-            </Pressable>
-
-            <TouchableOpacity onPress={() => Alert.alert("Touch Me!")}
-                style={{
-                    backgroundColor: "green",
-                    padding: 15,
-                    borderRadius: 10,
-                }}>
-
-                <Text style={{ color: 'white', textAlign: 'center' }}>Touch Me</Text>
-            </TouchableOpacity>
+        <View style={styles.infoCard}>
+            <Text style={styles.label}>{label}</Text>
+            <Text style={styles.value}>{value}</Text>
         </View>
-    )
-
+    );
 }
 
 const styles = StyleSheet.create({
-    card: {
+    container: {
+        flex: 1,
+        backgroundColor: "#f8fafc",
+        justifyContent: "center",
+        alignItems: "center",
         padding: 20,
-        backgroundColor: '#e0f2fe',
-        marginBottom: 10,
-        borderRadius: 10
+    },
+
+    profileImage: {
+        width: 120,
+        height: 120,
+        borderRadius: 60,
+        marginBottom: 15,
     },
 
     name: {
-        color: 'Red',
-        fontSize: 25,
-        fontWeight: 'bold'
-    }
+        fontSize: 28,
+        fontWeight: "bold",
+        color: "#1e293b",
+    },
 
-})
+    designation: {
+        fontSize: 17,
+        color: "#64748b",
+        marginBottom: 20,
+    },
+
+    infoCard: {
+        width: "100%",
+        backgroundColor: "#ffffff",
+        padding: 15,
+        marginBottom: 10,
+        borderRadius: 12,
+    },
+
+    label: {
+        fontSize: 14,
+        color: "#64748b",
+    },
+
+    value: {
+        fontSize: 18,
+        fontWeight: "bold",
+        color: "#2563eb",
+        marginTop: 5,
+    },
+
+    customButton: {
+        width: "100%",
+        backgroundColor: "#2563eb",
+        padding: 15,
+        borderRadius: 10,
+        alignItems: "center",
+        marginTop: 15,
+    },
+
+    secondButton: {
+        width: "100%",
+        backgroundColor: "#16a34a",
+        padding: 15,
+        borderRadius: 10,
+        alignItems: "center",
+        marginTop: 10,
+    },
+
+    buttonText: {
+        color: "#ffffff",
+        fontSize: 17,
+        fontWeight: "bold",
+    },
+});
